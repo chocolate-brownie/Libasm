@@ -1,51 +1,26 @@
-NAME        := libasm.a
+AS = nasm
+ASFLAGS = -f elf64
+CFLAGS = -Wall -Wextra -Werror
+CC = gcc
+PROGRAM = libasm
 
-NASM        := nasm
-NASMFLAGS   := -f elf64
-AR          := ar rcs
-RM          := rm -f
-MKDIR_P     := mkdir -p
+all: $(PROGRAM)
 
-MANDATORY_DIR := mandatory
-BONUS_DIR     := bonus
-OBJ_DIR       := .obj
+libasm: main.o lib.o
+	$(CC) -o $(PROGRAM) main.o lib.o
 
-MANDATORY_SRCS := \
-	$(MANDATORY_DIR)/ft_strlen.s \
-	$(MANDATORY_DIR)/ft_strcpy.s \
-	$(MANDATORY_DIR)/ft_strcmp.s \
-	$(MANDATORY_DIR)/ft_write.s \
-	$(MANDATORY_DIR)/ft_read.s \
-	$(MANDATORY_DIR)/ft_strdup.s
+lib.o: lib.s
+	$(AS) $(ASFLAGS) -o lib.o lib.s
 
-BONUS_SRCS := \
-	$(BONUS_DIR)/ft_atoi_base_bonus.s \
-	$(BONUS_DIR)/ft_list_push_front_bonus.s \
-	$(BONUS_DIR)/ft_list_size_bonus.s \
-	$(BONUS_DIR)/ft_list_sort_bonus.s \
-	$(BONUS_DIR)/ft_list_remove_if_bonus.s
-
-MANDATORY_OBJS := $(patsubst %.s,$(OBJ_DIR)/%.o,$(MANDATORY_SRCS))
-BONUS_OBJS     := $(patsubst %.s,$(OBJ_DIR)/%.o,$(BONUS_SRCS))
-
-.PHONY: all clean fclean re bonus
-
-all: $(NAME)
-
-$(NAME): $(MANDATORY_OBJS)
-	$(AR) $(NAME) $(MANDATORY_OBJS)
-
-bonus: $(MANDATORY_OBJS) $(BONUS_OBJS)
-	$(AR) $(NAME) $(MANDATORY_OBJS) $(BONUS_OBJS)
-
-$(OBJ_DIR)/%.o: %.s
-	@$(MKDIR_P) $(dir $@)
-	$(NASM) $(NASMFLAGS) $< -o $@
+main.o: main.c
+	$(CC) $(CFLAGS) -c -o main.o main.c
 
 clean:
-	$(RM) -r $(OBJ_DIR)
+	rm -r *.o
 
 fclean: clean
-	$(RM) $(NAME)
+	rm -f $(PROGRAM)
 
 re: fclean all
+
+# .PHONY: all clean fclean re

@@ -1,0 +1,15 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Small, conservative overrides suitable for modern C and C++ projects.
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+
+PointerAlignment: Left
+DerivePointerAlignment: false
+
+SortIncludes: CaseSensitive
+FixNamespaceComments: true
