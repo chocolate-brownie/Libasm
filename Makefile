@@ -16,11 +16,11 @@ main.o: main.c
 	$(CC) $(CFLAGS) -c -o main.o main.c
 
 clean:
-	rm -r *.o
+	rm -f *.o
 
 fclean: clean
 	rm -f $(PROGRAM)
 
 re: fclean all
 
-# .PHONY: all clean fclean re
+.PHONY: all clean fclean re
