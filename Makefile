@@ -2,12 +2,12 @@ AS = nasm
 ASFLAGS = -f elf64
 CFLAGS = -Wall -Wextra -Werror
 CC = gcc
-PROGRAM = libasm
+NAME = libasm
 
-all: $(PROGRAM)
+all: $(NAME)
 
 libasm: main.o lib.o
-	$(CC) -o $(PROGRAM) main.o lib.o
+	$(CC) -o $(NAME) main.o lib.o
 
 lib.o: lib.s
 	$(AS) $(ASFLAGS) -o lib.o lib.s
@@ -19,7 +19,7 @@ clean:
 	rm -f *.o
 
 fclean: clean
-	rm -f $(PROGRAM)
+	rm -f $(NAME)
 
 re: fclean all
 
