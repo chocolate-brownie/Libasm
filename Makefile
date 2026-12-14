@@ -1,0 +1,30 @@
+SFILES = ft_strlen.s ft_strcpy.s
+OBJFILES = $(SFILES:.s=.o)
+NAME = libasm.a
+TEST = test_libasm
+
+ASM = nasm -f elf64 -g -F dwarf
+
+all: $(NAME)
+
+$(NAME): $(OBJFILES)
+	ar rcs $@ $^
+
+%.o: %.s
+	$(ASM) $< -o $@
+
+$(TEST): main.c $(NAME)
+	gcc -Wall -Wextra -Werror -g main.c $(NAME) -o $@
+
+valgrind: $(TEST)
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --error-exitcode=1 ./$(TEST)
+
+clean:
+	rm -f $(OBJFILES)
+
+fclean: clean
+	rm -f $(NAME) $(TEST)
+
+re: fclean all
+
+.PHONY: all clean fclean re valgrind
