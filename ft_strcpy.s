@@ -7,12 +7,11 @@ global ft_strcpy                       ; make the name visible to C
 ft_strcpy:
     xor rcx, rcx                       ; setup the counter = 0
 .loop:
-    mov dl, byte [rsi + rcx]           ; read from the position at source+rcx and copy it to rax
-    mov byte [rdi + rcx], dl           ; write to the dest+rcx position from rax
+    mov dl, byte [rsi + rcx]           ; read from the position at source+rcx and copy it to dl
+    mov byte [rdi + rcx], dl           ; write to the dest+rcx position from dl
     cmp dl, 0                          ; the one we JUST copied, was it 0? (exit condition)
     je .done                           ; if so jump to .done cause nothing more to add
 
-; fallback
     inc rcx                            ; increment the counter
     jmp .loop
 
