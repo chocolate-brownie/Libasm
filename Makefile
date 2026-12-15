@@ -1,4 +1,4 @@
-SFILES = ft_strlen.s ft_strcpy.s
+SFILES = ft_strlen.s ft_strcpy.s ft_strcmp.s
 OBJFILES = $(SFILES:.s=.o)
 NAME = libasm.a
 TEST = test_libasm
@@ -18,6 +18,9 @@ $(TEST): main.c $(NAME)
 
 valgrind: $(TEST)
 	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --error-exitcode=1 ./$(TEST)
+
+gdb: $(TEST)
+	gdb -q -ex "layout regs" ./$(TEST)
 
 clean:
 	rm -f $(OBJFILES)
