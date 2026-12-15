@@ -1,3 +1,7 @@
 *.o
 libasm
 docs/
+lessons/
+test_libasm
+libasm.a
+.clang-format
