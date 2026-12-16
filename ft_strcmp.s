@@ -4,12 +4,11 @@ section .text
 global ft_strcmp
 
 ft_strcmp:
-    xor rdx, rdx                       ; counter1 for s1
-    xor rcx, rcx                       ; counter2 for s2
+    xor rcx, rcx                       ; counter=0
 
 .loop:
-    mov r8b, byte [rdi + rdx]          ; use the counter1 to read s1's bytes into dil
-    mov r9b, byte [rsi + rcx]          ; use the counter2 to read s2's bytes into sil
+    mov r8b, byte [rdi + rcx]          ; use the counter1 to read s1's bytes into r8b
+    mov r9b, byte [rsi + rcx]          ; use the counter2 to read s2's bytes into r9b
 
     cmp r8b, r9b                       ; comapre the values in the registers are the same?
     jne .done                          ; if not equal, we've found diff jump
