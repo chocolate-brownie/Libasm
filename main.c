@@ -1,10 +1,13 @@
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 size_t ft_strlen(const char* s);
 char* ft_strcpy(char* dst, const char* src);
 int ft_strcmp(const char* s1, const char* s2);
+ssize_t ft_write(int fd, const void* buf, size_t count);
 
 static void test_strcmp(const char* s1, const char* s2) {
     int ft = ft_strcmp(s1, s2);
@@ -12,6 +15,24 @@ static void test_strcmp(const char* s1, const char* s2) {
     int same_sign = (ft > 0) == (libc > 0) && (ft < 0) == (libc < 0);
 
     printf("[%s] vs [%s] | ft: %d | libc: %d | %s\n", s1, s2, ft, libc, same_sign ? "OK" : "KO");
+}
+
+static void test_write(int fd, const void* buf, size_t count) {
+    ssize_t ft, libc;
+    int ft_errno, libc_errno;
+
+    fflush(stdout);
+    errno = 0;
+    ft = ft_write(fd, buf, count);
+    ft_errno = errno;
+
+    fflush(stdout);
+    errno = 0;
+    libc = write(fd, buf, count);
+    libc_errno = errno;
+
+    printf("\nfd=%d count=%zu | ft: %zd errno=%d | libc: %zd errno=%d | %s\n", fd, count, ft,
+           ft_errno, libc, libc_errno, (ft == libc && ft_errno == libc_errno) ? "OK" : "KO");
 }
 
 int main(void) {
@@ -48,6 +69,15 @@ int main(void) {
     test_strcmp("x", "y");
     test_strcmp("\xff", "a");
     test_strcmp("a", "\xff");
+
+    test_write(1, "hello", 5);  /* normal */
+    test_write(1, "", 0);       /* nothing to write */
+    test_write(1, "hello", 3);  /* partial count */
+    test_write(-1, "hello", 5); /* invalid fd: EBADF */
+    test_write(42, "hello", 5); /* fd not open: EBADF */
+    test_write(1, NULL, 5);     /* bad address: EFAULT */
+
+    ft_write(1, msg, ft_strlen(msg));
 
     free(ft_dest);
     free(libc_dest);
