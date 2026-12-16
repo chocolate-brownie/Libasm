@@ -8,16 +8,15 @@ ft_strcmp:
 
 .loop:
     mov r8b, byte [rdi + rcx]          ; use the counter1 to read s1's bytes into r8b
-    mov r9b, byte [rsi + rcx]          ; use the counter2 to read s2's bytes into r9b
+    mov r9b, byte [rsi + rcx]          ; use the counter1 to read s2's bytes into r9b
 
-    cmp r8b, r9b                       ; comapre the values in the registers are the same?
+    cmp r8b, r9b                       ; compare the values in the registers are the same?
     jne .done                          ; if not equal, we've found diff jump
 
     cmp r8b, 0
     je .done
 
     inc rcx                            ; otherwise counter1++
-    inc rdx                            ; otherwise counter2++
 
     jmp .loop
 

@@ -3,7 +3,7 @@ default rel                            ; compute the address relative to the cur
 section .text
 global ft_strlen                       ; make the name visible to C
 
-; int ft_strlen(char *str);
+; size_t ft_strlen(char *str);
 ft_strlen:
     xor rcx, rcx                       ; setup the counter = 0
 .loop:
