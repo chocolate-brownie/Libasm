@@ -17,7 +17,7 @@ ft_write:
 .negative:
     neg rax                            ; turns -value into +value cause errno wants the positive code
     push rax                           ; save the value in the stack (rsp) cause rax gonna get replaced with a new value
-    call __errno_location wrt ..plt    ; ask libc: "where is errno?" (call). The address arrives in rax which contains a 32bit value.
+    call __errno_location wrt ..plt    ; ask libc: "where is errno?", and ret the value to rax. rax now holds a 64bit address; the locker at that address holds errno, a 32bit int
     pop r8                             ; get the +value from the stack
 
 ; put that value in the address we got from the __errno_location use the 32 bit part of the register
