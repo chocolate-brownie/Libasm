@@ -1,4 +1,4 @@
-SFILES = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s
+SFILES = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s ft_strdup.s
 OBJFILES = $(SFILES:.s=.o)
 NAME = libasm.a
 TEST = test_libasm

@@ -5,13 +5,14 @@
 #include <string.h>
 #include <unistd.h>
 
-size_t ft_strlen(const char* s);
-char* ft_strcpy(char* dst, const char* src);
-int ft_strcmp(const char* s1, const char* s2);
-ssize_t ft_write(int fd, const void* buf, size_t count);
-ssize_t ft_read(int fd, void* buf, size_t count);
+size_t ft_strlen(const char *s);
+char *ft_strcpy(char *dst, const char *src);
+int ft_strcmp(const char *s1, const char *s2);
+ssize_t ft_write(int fd, const void *buf, size_t count);
+ssize_t ft_read(int fd, void *buf, size_t count);
+char *ft_strdup(const char *s);
 
-static void test_strcmp(const char* s1, const char* s2) {
+static void test_strcmp(const char *s1, const char *s2) {
     int ft = ft_strcmp(s1, s2);
     int libc = strcmp(s1, s2);
     int same_sign = (ft > 0) == (libc > 0) && (ft < 0) == (libc < 0);
@@ -19,7 +20,7 @@ static void test_strcmp(const char* s1, const char* s2) {
     printf("[%s] vs [%s] | ft: %d | libc: %d | %s\n", s1, s2, ft, libc, same_sign ? "OK" : "KO");
 }
 
-static void test_write(int fd, const void* buf, size_t count) {
+static void test_write(int fd, const void *buf, size_t count) {
     ssize_t ft, libc;
     int ft_errno, libc_errno;
 
@@ -37,7 +38,7 @@ static void test_write(int fd, const void* buf, size_t count) {
            ft_errno, libc, libc_errno, (ft == libc && ft_errno == libc_errno) ? "OK" : "KO");
 }
 
-static void test_read(const char* path, int bad_fd, size_t count, int null_buf) {
+static void test_read(const char *path, int bad_fd, size_t count, int null_buf) {
     char ft_buf[64] = {0};
     char libc_buf[64] = {0};
     int ft_fd = bad_fd;
@@ -71,10 +72,10 @@ static void test_read(const char* path, int bad_fd, size_t count, int null_buf) 
 }
 
 int main(void) {
-    const char* msg;
+    const char *msg;
     size_t size;
-    char* ft_dest;
-    char* libc_dest;
+    char *ft_dest;
+    char *libc_dest;
 
     msg = "Hello, World!";
 
@@ -112,7 +113,7 @@ int main(void) {
     test_write(42, "hello", 5); /* fd not open: EBADF */
     test_write(1, NULL, 5);     /* bad address: EFAULT */
 
-    FILE* f = fopen("read_test.txt", "w");
+    FILE *f = fopen("read_test.txt", "w");
 
     fputs("Hello, World!", f);
     fclose(f);
@@ -129,6 +130,11 @@ int main(void) {
 
     ft_write(1, msg, ft_strlen(msg));
 
+    printf("\n\n\nTesting strdup...\n");
+    char *newdup = ft_strdup("Hello, World!\n");
+    printf("%s", newdup);
+
+    free(newdup);
     free(ft_dest);
     free(libc_dest);
     return (0);

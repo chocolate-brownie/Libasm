@@ -1,0 +1,23 @@
+ft: 13 | libc: 13
+ft: [Hello, World!] | libc: [Hello, World!]
+[abc] vs [abc] | ft: 0 | libc: 0 | OK
+[abc] vs [ab] | ft: 99 | libc: 99 | OK
+[ab] vs [abc] | ft: -99 | libc: -99 | OK
+[] vs [] | ft: 0 | libc: 0 | OK
+[] vs [abc] | ft: -97 | libc: -97 | OK
+[abc] vs [] | ft: 97 | libc: 97 | OK
+[abd] vs [abc] | ft: 1 | libc: 1 | OK
+[x] vs [y] | ft: -1 | libc: -1 | OK
+[ÿ] vs [a] | ft: 158 | libc: 158 | OK
+[a] vs [ÿ] | ft: -158 | libc: -158 | OK
+hellohello
+fd=1 count=5 | ft: 5 errno=0 | libc: 5 errno=0 | OK
+
+fd=1 count=0 | ft: 0 errno=0 | libc: 0 errno=0 | OK
+helhel
+fd=1 count=3 | ft: 3 errno=0 | libc: 3 errno=0 | OK
+
+fd=-1 count=5 | ft: -1 errno=9 | libc: -1 errno=9 | OK
+
+fd=42 count=5 | ft: -1 errno=9 | libc: -1 errno=9 | OK
+Hello, World!

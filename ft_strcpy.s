@@ -1,4 +1,4 @@
-default rel                            ; compute the address relative to the current address
+default rel                            ; makes label addresses PIE-safe
 
 section .text
 global ft_strcpy                       ; make the name visible to C

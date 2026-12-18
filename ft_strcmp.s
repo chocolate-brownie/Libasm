@@ -1,8 +1,9 @@
-default rel
+default rel                            ; compute the address relative to the current address
 
 section .text
 global ft_strcmp
 
+; int ft_strcmp(const char *s1, const char *s2);
 ft_strcmp:
     xor rcx, rcx                       ; counter=0
 
