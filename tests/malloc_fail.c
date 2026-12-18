@@ -20,7 +20,7 @@ int main(void) {
 
     errno = 0;
     dup = ft_strdup("Hello, World!");
-    printf("ft_strdup with failing malloc: returned %p, errno=%d (ENOMEM=%d) -> %s\n",
-           (void *)dup, errno, ENOMEM, (!dup && errno == ENOMEM) ? "OK" : "KO");
+    printf("ft_strdup with failing malloc: returned %p, errno=%d (ENOMEM=%d) -> %s\n", (void *)dup,
+           errno, ENOMEM, (!dup && errno == ENOMEM) ? "OK" : "KO");
     return dup != NULL || errno != ENOMEM;
 }

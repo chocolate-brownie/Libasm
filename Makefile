@@ -48,6 +48,7 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.s
 
 clean:
 	rm -rf $(OBJ_DIR)
+	rm -rf *.txt
 
 fclean: clean
 	rm -f $(NAME) $(TEST) $(MALLOC_FAIL)
