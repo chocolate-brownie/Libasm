@@ -1,5 +1,4 @@
 obj/
-docs/
 lessons/
 libasm.a
 test_libasm
