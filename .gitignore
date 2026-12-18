@@ -1,6 +1,7 @@
-*.o
-libasm
+obj/
 docs/
 lessons/
-test_libasm
 libasm.a
+test_libasm
+test_malloc_fail
+out.txt
