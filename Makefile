@@ -54,6 +54,24 @@ fclean: clean
 
 re: fclean all
 
+help:
+	@echo "Usage: make [rule]"
+	@echo ""
+	@echo "Build"
+	@echo "  all / libasm.a   build the library (default)"
+	@echo "  bonus            build the library with the bonus functions"
+	@echo "  clean            remove object files (obj/)"
+	@echo "  fclean           clean + remove libasm.a and test binaries"
+	@echo "  re               fclean + all"
+	@echo ""
+	@echo "Tests"
+	@echo "  test             build and run tests/main.c"
+	@echo "  valgrind         run the tests under valgrind (leaks + errors)"
+	@echo "  test_null        run the tests + NULL buffer checks for read/write"
+	@echo "  malloc_fail      check ft_strdup when malloc returns NULL"
+	@echo "  gdb              open the test binary in gdb with the register view"
+	@echo "  help             show this message"
+
 # ================================================================ tests
 $(TEST): $(TEST_DIR)/main.c $(NAME)
 	$(CC) $(CFLAGS) $< $(NAME) -o $@
@@ -76,4 +94,4 @@ malloc_fail: $(MALLOC_FAIL)
 gdb: $(TEST)
 	gdb -q -ex "layout regs" ./$(TEST)
 
-.PHONY: all bonus clean fclean re test valgrind test_null malloc_fail gdb
+.PHONY: all bonus clean fclean re test valgrind test_null malloc_fail gdb help
