@@ -3,6 +3,7 @@ lessons/
 docs/
 libasm.a
 test_libasm
+test_libasm_bonus
 test_malloc_fail
 out.txt
 libasmTester
