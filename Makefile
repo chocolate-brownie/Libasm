@@ -7,7 +7,7 @@ TEST_DIR = tests
 
 SRC = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s ft_strdup.s
 
-SRC_BONUS = ft_list_push_front.s
+SRC_BONUS = ft_list_push_front_bonus.s
 
 OBJ         = $(addprefix $(OBJ_DIR)/mandatory/, $(SRC:.s=.o))
 OBJ_BONUS   = $(addprefix $(OBJ_DIR)/bonus/, $(SRC_BONUS:.s=.o))
