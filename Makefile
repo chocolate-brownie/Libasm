@@ -108,4 +108,4 @@ gdb: $(TEST)
 	gdb -q -ex "layout regs" ./$(TEST_BONUS)
 
 .PHONY: all bonus clean fclean re test valgrind test_null malloc_fail \
-	test_bonus valgrind_bonus gdb
+	test_bonus valgrind_bonus gdb help
