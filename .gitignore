@@ -5,3 +5,4 @@ libasm.a
 test_libasm
 test_malloc_fail
 out.txt
+libasmTester
