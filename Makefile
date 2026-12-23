@@ -80,6 +80,26 @@ malloc_fail: $(MALLOC_FAIL)
 test_bonus: $(TEST_BONUS)
 	./$(TEST_BONUS)
 
+help:
+	@echo "Usage: make [rule]"
+	@echo ""
+	@echo "Build"
+	@echo "  all / libasm.a   build the library (default)"
+	@echo "  bonus            build the library with the bonus functions"
+	@echo "  clean            remove object files (obj/)"
+	@echo "  fclean           clean + remove libasm.a and test binaries"
+	@echo "  re               fclean + all"
+	@echo ""
+	@echo "Tests"
+	@echo "  test             build and run tests/main.c"
+	@echo "  valgrind         run the tests under valgrind (leaks + errors)"
+	@echo "  test_null        run the tests + NULL buffer checks for read/write"
+	@echo "  malloc_fail      check ft_strdup when malloc returns NULL"
+	@echo "  test_bonus       build and run tests/main_bonus.c"
+	@echo "  valgrind_bonus   run the bonus tests under valgrind"
+	@echo "  gdb              open the test binary in gdb with the register view"
+	@echo "  help             show this message"
+
 # nouserintercepts: lets main_bonus.c's own malloc (the "malloc fails" test) work under valgrind
 valgrind_bonus: $(TEST_BONUS)
 	$(VALGRIND) --soname-synonyms=somalloc=nouserintercepts ./$(TEST_BONUS)
