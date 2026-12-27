@@ -1,0 +1,69 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug tests (C + asm)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_libasm",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make test_libasm",
+            "expressions": "native",
+            "initCommands": [
+                "target stop-hook add -o 'memory read -fx -s8 -c8 $rsp'"
+            ]
+        },
+        {
+            "name": "Debug tests with NULL checks",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_libasm",
+            "args": [
+                "null"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make test_libasm",
+            "expressions": "native",
+            "initCommands": [
+                "target stop-hook add -o 'memory read -fx -s8 -c8 $rsp'"
+            ]
+        },
+        {
+            "name": "Debug malloc-fail test",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_malloc_fail",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make test_malloc_fail",
+            "expressions": "native",
+            "initCommands": [
+                "target stop-hook add -o 'memory read -fx -s8 -c8 $rsp'"
+            ]
+        },
+        {
+            "name": "Debug bonus tests",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_libasm_bonus",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make test_libasm_bonus",
+            "expressions": "native",
+            "initCommands": [
+                "target stop-hook add -o 'memory read -fx -s8 -c8 $rsp'"
+            ]
+        },
+        {
+            "name": "Debug standalone .asm (open file)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${fileDirname}/${fileBasenameNoExtension}",
+            "cwd": "${fileDirname}",
+            "preLaunchTask": "asm: build current file",
+            "stopOnEntry": true,
+            "expressions": "native",
+            "initCommands": [
+                "target stop-hook add -o 'memory read -fx -s8 -c8 $rsp'"
+            ]
+        }
+    ]
+}

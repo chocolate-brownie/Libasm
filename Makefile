@@ -7,7 +7,7 @@ TEST_DIR = tests
 
 SRC = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s ft_strdup.s
 
-SRC_BONUS = ft_list_push_front_bonus.s ft_list_size_bonus.s ft_list_sort.s
+SRC_BONUS = ft_list_push_front_bonus.s ft_list_size_bonus.s ft_list_sort_bonus.s
 
 OBJ         = $(addprefix $(OBJ_DIR)/mandatory/, $(SRC:.s=.o))
 OBJ_BONUS   = $(addprefix $(OBJ_DIR)/bonus/, $(SRC_BONUS:.s=.o))
@@ -35,14 +35,14 @@ $(NAME): $(OBJ)
 # The .bonus marker file makes a second 'make bonus' do nothing.
 bonus: $(OBJ_DIR)/.bonus
 
-$(OBJ_DIR)/.bonus: $(OBJ) $(OBJ_BONUS)
-	ar rcs $(NAME) $^
+$(OBJ_DIR)/.bonus: $(NAME) $(OBJ_BONUS)
+	ar rcs $(NAME) $(OBJ) $(OBJ_BONUS)
 	touch $@
 
 # one pattern rule per folder: src/X/name.s -> obj/X/name.o
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.s
 	@mkdir -p $(dir $@)
-	$(ASM) $(ASMFLAGS) $< -o $@
+	$(ASM) $(ASMFLAGS) $(abspath $<) -o $@
 
 clean:
 	rm -rf $(OBJ_DIR)

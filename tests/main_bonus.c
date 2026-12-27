@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef struct s_list {
 	void *data;
@@ -8,6 +9,7 @@ typedef struct s_list {
 
 void ft_list_push_front(t_list **begin_list, void *data);
 unsigned int ft_list_size(t_list *begin_list);
+void ft_list_sort(t_list **begin_list, int (*cmp)(void *, void *));
 
 static int g_ko;
 
@@ -39,6 +41,89 @@ static void free_list(t_list *l)
 		free(l);
 		l = next;
 	}
+}
+
+/* -------------------------------------------------------- ft_list_sort */
+static int cmp_str(void *a, void *b)
+{
+	return strcmp((char *)a, (char *)b);
+}
+
+static int cmp_int(void *a, void *b)
+{
+	return *(int *)a - *(int *)b;
+}
+
+/* builds a list in the same order as the array: {"c","a","b"} -> c -> a -> b */
+static t_list *make_list(char **words, int n)
+{
+	t_list *list = NULL;
+
+	while (n-- > 0)
+		ft_list_push_front(&list, words[n]);
+	return list;
+}
+
+/* writes the list as "a b c" into buf */
+static void list_to_str(t_list *l, char *buf)
+{
+	buf[0] = '\0';
+	while (l) {
+		strcat(buf, (char *)l->data);
+		if (l->next)
+			strcat(buf, " ");
+		l = l->next;
+	}
+}
+
+static void sort_case(char **words, int n, const char *expected)
+{
+	t_list *list = make_list(words, n);
+	char got[256];
+	char label[300];
+
+	ft_list_sort(&list, cmp_str);
+	list_to_str(list, got);
+	print_list(list);
+	snprintf(label, sizeof(label), "expected \"%s\", got \"%s\"", expected,
+		 got);
+	check(strcmp(got, expected) == 0, label);
+	free_list(list);
+}
+
+static void test_list_sort(void)
+{
+	char *mixed[] = { "c", "a", "b" };
+	char *sorted[] = { "a", "b", "c" };
+	char *reverse[] = { "e", "d", "c", "b", "a" };
+	char *dups[] = { "b", "a", "b", "a" };
+	char *one[] = { "x" };
+	t_list *empty = NULL;
+	int nums[] = { 42, -7, 0, 13 };
+	t_list *ilist = NULL;
+	int i;
+
+	printf("\n== ft_list_sort ==\n");
+
+	ft_list_sort(&empty, cmp_str);
+	check(empty == NULL, "empty list: no crash, stays NULL");
+
+	sort_case(one, 1, "x");
+	sort_case(mixed, 3, "a b c");
+	sort_case(sorted, 3, "a b c");
+	sort_case(reverse, 5, "a b c d e");
+	sort_case(dups, 4, "a a b b");
+
+	/* ints: data points to an int, cmp_int compares them */
+	for (i = 3; i >= 0; i--)
+		ft_list_push_front(&ilist, &nums[i]);
+	ft_list_sort(&ilist, cmp_int);
+	check(ilist && *(int *)ilist->data == -7 &&
+		      *(int *)ilist->next->data == 0 &&
+		      *(int *)ilist->next->next->data == 13 &&
+		      *(int *)ilist->next->next->next->data == 42,
+	      "ints {42,-7,0,13} -> -7 0 13 42");
+	free_list(ilist);
 }
 
 /* -------------------------------------------------------- ft_list_size */
@@ -101,6 +186,7 @@ int main(void)
 {
 	test_push_front();
 	test_list_size();
+	test_list_sort();
 	/* add the next test_xxx() calls here as you write the functions */
 
 	printf("\n%s\n", g_ko ? "\033[31mSome tests failed\033[0m" :

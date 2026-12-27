@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "make test_libasm",
+            "type": "shell",
+            "command": "make test_libasm",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "make test_libasm_bonus",
+            "type": "shell",
+            "command": "make test_libasm_bonus",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "make test_malloc_fail",
+            "type": "shell",
+            "command": "make test_malloc_fail",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "asm: build current file",
+            "type": "shell",
+            "command": "nasm -f elf64 -g -F dwarf '${file}' -o '${fileDirname}/${fileBasenameNoExtension}.o' && ld '${fileDirname}/${fileBasenameNoExtension}.o' -o '${fileDirname}/${fileBasenameNoExtension}'",
+            "problemMatcher": {
+                "owner": "nasm",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(.+):(\\d+): (error|warning): (.+)$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 4
+                }
+            }
+        }
+    ]
+}
