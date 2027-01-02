@@ -25,19 +25,17 @@ ft_list_sort:
     jz .done
 
     xor r12, r12                       ; swapped = 0
-    mov rbx, r14                       ; reset the head
+    mov rbx, r14                       ; rbx = first node
 
 .loop2:
 ; loop2 exit condition
-    mov rax, [rbx + 8]                 ; rax = node->next
-    test rax, rax                      ; check rax against itself for the NULL
-    jz .loop1                          ; yes -> rbx is the last node -> leave the loop2
+    mov r13, [rbx + 8]                 ; r13 = node->next
+    test r13, r13                      ; check r13 against itself for the NULL
+    jz .loop1                          ; end of walk
 
 ; run the cmp function, setup the rdi and rsi for it
 
     mov rdi, [rbx]                     ; rdi=node->data (1st arg)
-
-    mov r13, [rbx + 8]                 ; r13 = node->next
     mov rsi, [r13]                     ; rsi = node->next->data
 
     call r15
@@ -46,16 +44,14 @@ ft_list_sort:
 
 ; swap and sets the flags here, setup rdi and rsi first for the swap function
 
-    mov rdi, rbx                       ; rdi=node->data (1st arg)
-
-    mov r13, [rbx + 8]                 ; r13 = node->next
-    mov rsi, r13                       ; rsi = node->next->data
+    mov rdi, rbx                       ; rdi=node
+    mov rsi, r13                       ; rsi = node->next
 
     call ft_swap
     mov r12, 1                         ; swap = 1
 
 .no_swap:
-    mov rbx, [rbx + 8]                 ; move to the next node node=node->next
+    mov rbx, r13                       ; move to the next node node=node->next
     jmp .loop2
 
 .done:
@@ -77,3 +73,5 @@ ft_swap:
 
     mov [rsi], r8
     ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits
