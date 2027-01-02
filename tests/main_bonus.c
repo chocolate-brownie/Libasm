@@ -126,6 +126,27 @@ static void test_list_sort(void)
 	free_list(ilist);
 }
 
+/*
+void ft_list_sort(t_list **begin_list, int (*cmp)(void *, void *)) {
+	t_list *node = *begin_list;
+	if (node == NULL)
+		return;
+
+	int swapped = 1;
+	while (swapped != 0) {
+		swapped = 0;
+		while (node->next != NULL) {
+			if (cmp(node->data, node->next->data) > 0) {
+				swap(node->data, node->next->data);
+				swapped = 1;
+			}
+			node = node->next; // move to the next node
+		}
+		node = *begin_list; // reset the head so we can travel from the beginning
+	}
+}
+*/
+
 /* -------------------------------------------------------- ft_list_size */
 static void test_list_size(void)
 {

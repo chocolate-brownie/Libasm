@@ -48,9 +48,16 @@ Each jump reads one flag set by the instruction before it (`cmp` or `test`).
 | `jz` | ZF = 1 | result was zero | after `test rax, rax`: rax == 0 (e.g. malloc returned NULL) |
 | `jne` / `jnz` | ZF = 0 | result was not zero | not equal / not zero |
 | `js` | SF = 1 | result was negative (top bit 1) | after `test rax, rax`: rax < 0 (e.g. syscall error) |
+| `jg` | ZF = 0 and SF = OF | a > b (signed) | after `cmp a, b`; or after `test eax, eax`: eax > 0 (e.g. cmp's result says "swap" in ft_list_sort) |
+| `jle` | ZF = 1 or SF ≠ OF | a <= b (signed) | the opposite of `jg`: after `test eax, eax`: eax <= 0 |
 
 `je` and `jz` are the same instruction (same bytes). `cmp a, b` computes a - b, which is zero
 exactly when a equals b. Source: Duntemann ch. 9, "A Jungle of Jump Instructions".
+
+`jg` and `jle` treat the numbers as **signed**, so -1 counts as less than 2. For **unsigned**
+numbers (sizes, addresses) use `ja` (above) and `jbe` (below or equal) instead: they treat -1 as
+`0xffff...`, the biggest number. OF is the overflow flag; checking SF = OF is what makes the
+comparison still right when `a - b` overflows.
 
 **3 rules**
 
